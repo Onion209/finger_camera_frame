@@ -24,14 +24,12 @@ from smoother import PointSmoother
 from warper import blend_polygon, draw_polygon_border
 from visual import (
     draw_fingertip_dots,
-    draw_connection_lines,
     draw_hand_label,
     draw_circle_overlay,
     draw_sparkles,
     draw_label_pill,
     draw_guide_text,
 )
-from face_detector import FaceDetector
 
 
 def create_fps_overlay(frame: np.ndarray, fps: float) -> None:
@@ -85,7 +83,6 @@ def main() -> None:
 
     detector = HandDetector()
     smoother = PointSmoother()
-    face_det = FaceDetector()
 
     state = STATE_WAITING
     frozen_bg: np.ndarray | None = None
@@ -227,7 +224,6 @@ def main() -> None:
                         locked_corners = None
                         locked_vertex_count = None
                         smoother.reset()
-                        face_det.reset()
                         no_detect_count = 0
 
                 draw_hand_label(display, result.hand_labels, True)
@@ -248,7 +244,6 @@ def main() -> None:
             elif key == ord("r"):
                 state = STATE_WAITING
                 smoother.reset()
-                face_det.reset()
                 frozen_bg = None
                 locked_corners = None
                 locked_vertex_count = None

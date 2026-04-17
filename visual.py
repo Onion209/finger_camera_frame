@@ -147,16 +147,7 @@ def draw_fingertip_dots(
         cv2.circle(frame, pt, r + 8, DOT_EXTENDED_COLOR, 1, cv2.LINE_AA)
 
 
-def draw_connection_lines(
-    frame: np.ndarray,
-    corners: list[tuple[int, int]],
-) -> None:
-    """Vẽ đường nối các góc (mờ nhẹ)."""
-    overlay = frame.copy()
-    for i in range(len(corners)):
-        j = (i + 1) % len(corners)
-        cv2.line(overlay, corners[i], corners[j], (180, 180, 180), 1, cv2.LINE_AA)
-    cv2.addWeighted(overlay, 0.5, frame, 0.5, 0, frame)
+
 
 
 def draw_hand_label(
